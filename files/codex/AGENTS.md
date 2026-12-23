@@ -1,9 +1,10 @@
 # UI design and review
 
-For every UI task, read the applicable project DESIGN.md before changing the interface. Follow the user's requirements and the project's design decisions when a skill suggests a conflicting direction.
+These instructions apply to UI work regardless of the agent or editor used. This file retains its existing path for compatibility with the installed Codex configuration.
 
-1. Use impeccable as the primary skill for designing and refining layouts, hierarchy, spacing, typography, color, and information architecture. Ground decisions in the user's task and the existing interface.
-2. Once the structure works, use emil-design-eng where press, hover, focus, motion or transitions need attention.
-3. Use web-design-guidelines for the final audit of web interfaces. For native interfaces apply the relevant principles using native controls and accessibility semantics.
-4. Preserve existing functionality and keyboard access. Check focus visibility, forms, navigation, contrast, and supported window sizes. Exercise the actual UI and inspect screenshots when feasible. Fix problems found and verify again.
-5. Record reusable project decisions in DESIGN.md. Select skills according to the work; a small change can use a subset of this workflow.
+- Read the applicable project DESIGN.md before changing its interface, when present. Follow the user's explicit requirements and design decisions. Do not invent a design requirement if no design document exists.
+- Plan the information architecture, layout, hierarchy, spacing, typography and color around the user's task. Preserve existing functionality and keyboard access.
+- Check hover, press, focus, transitions and motion when relevant. Use appropriate platform conventions and respect accessibility needs, including keyboard navigation, contrast, labels, focus indicators, forms and relevant window sizes.
+- Exercise the actual UI and review screenshots when feasible. Fix identified problems and verify the result; distinguish actual UI testing from static review.
+- Record reusable project-specific design decisions in DESIGN.md when appropriate, keeping existing decisions consistent.
+- Optional aids, if available: impeccable for design and review, emil-design-eng for interaction and motion, web-design-guidelines for web audits. Use only relevant aids; if unavailable, apply the principles above directly. Native interfaces use appropriate native controls and semantics.
