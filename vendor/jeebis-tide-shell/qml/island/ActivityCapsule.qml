@@ -424,8 +424,9 @@ Item {
                     onEditingRequested: view.editingRequested()
                 }
                 IslandButton {
-                    visible: !!view.current && view.current.kind === "record"
-                    text: "録画を停止"; onClicked: view.hub.toggleRecording()
+                    visible: view.current?.kind === "record" && view.current.phase === "recording"
+                    text: "録画を停止"
+                    onClicked: if (view.hub?.recordPhase === "recording") view.hub.toggleRecording()
                 }
                 Text {
                     visible: !!text; Layout.fillWidth: true; wrapMode: Text.Wrap

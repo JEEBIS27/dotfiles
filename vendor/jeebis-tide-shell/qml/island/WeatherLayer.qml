@@ -287,6 +287,7 @@ FocusScope {
                             Layout.alignment: Qt.AlignVCenter
                             weatherType: root.weatherService ? root.weatherService.weatherType : "sunny"
                             iconColor: root.weatherService ? root.weatherService.iconColor : "#f4c542"
+                            foreground: StyleTokens.textPrimary
                             glyph: root.weatherService ? root.weatherService.iconGlyph : "\ue30d"
                             iconFontFamily: root.iconFontFamily
                             iconSize: 52
@@ -441,7 +442,9 @@ FocusScope {
                                         Layout.preferredHeight: 22
                                         Layout.alignment: Qt.AlignHCenter
                                         weatherType: forecastCard.modelData.weatherType
+                                        animateSky: false
                                         iconColor: forecastCard.modelData.iconColor
+                                        foreground: StyleTokens.textPrimary
                                         glyph: forecastCard.modelData.iconGlyph
                                         iconFontFamily: root.iconFontFamily
                                         iconSize: 22

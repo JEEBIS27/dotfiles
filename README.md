@@ -26,21 +26,17 @@ Three Ghostty windows share the screen. [Helix](docs/helix-keybindings.md) is op
   <a href="docs/media/progress.mp4"><img src="docs/media/activity.webp" alt="The clock turns into a progress ring and a check mark appears when the archive finishes"></a>
 </p>
 
-| Clip | What to watch |
-| --- | --- |
-| [Timer · 7 s](docs/media/timer.mp4) | Start a five-minute timer and fold it back into the Island. |
-| [Agents · 8 s](docs/media/agents.mp4) | Codex, Claude and Gemini appear one at a time. Each keeps its own icon. |
-| [Progress · 10 s](docs/media/progress.mp4) | The archive ring fills, then turns into a check mark. |
+Pull [Control Center](docs/media/motion/drawer.mp4) down from the top right. On the left, [Notification Center](docs/media/motion/peek.mp4) peeks out and slips away if you leave it alone.
 
-[Island controls](docs/tide-island.md) · [Agent integration](docs/agent-activities.md)
+**[Motion Gallery](docs/motion-gallery.md)** · [Timer](docs/media/timer.mp4) · [Agents](docs/media/agents.mp4) · [Progress](docs/media/progress.mp4) · [Island controls](docs/tide-island.md)
 
 | Notifications · `Super+N` | Control Center · `Super+Space` |
 | :---: | :---: |
 | ![Three completed tasks grouped by app in the notification panel](docs/media/notifications.webp) | ![Idle media controls above blue volume and gold brightness sliders](docs/media/controls.webp) |
 
-Both panels share a 340-pixel width. [Watch the notification panel resize](docs/media/notifications.mp4) as messages arrive, a group opens and a search narrows the list. In Control Center, the media row stays in place between tracks. A slashed sun means brightness control is unavailable.
+Both panels share a 340-pixel width. [Watch the notification panel resize](docs/media/notifications.mp4) as messages arrive, a group opens and a search narrows the list. In Control Center, the media row stays in place between tracks. The cloud beside the date opens the forecast. The sun on the gold slider shows brightness. A slash means the display has no brightness control available.
 
-The screenshots and recordings come from an isolated Niri session running the same shell. The task events and 65% brightness reading are examples. Available controls depend on the hardware.
+The screenshots and recordings come from an isolated Niri session running the same shell. Task events, weather and the 65% brightness reading are examples. Available controls depend on the hardware.
 
 ## Themes
 

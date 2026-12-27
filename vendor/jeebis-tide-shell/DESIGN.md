@@ -75,6 +75,17 @@ equal slots around a level track so its midpoint stays still as digits roll.
 On narrow outputs, keep the time readable and abbreviate the date and
 workspace when their full labels no longer fit.
 
+Hovering over the top pixel reveals only the bottom 16 px of the
+corresponding panel. Keep the clock in place and notification contents
+private until the user clicks or pulls. Track the pointer directly during
+a pull. On release, settle to the current content height or retract if
+the user has pulled back. A timed-out preview returns even the top pixel
+to the window below until the pointer leaves and comes back.
+
+Use a small cloud beside the sun or moon for clear skies and a larger
+cloud for partial cover. Keep the brightness symbol an unobstructed sun.
+Pause sky motion during shared travel, in forecasts and for reduced motion.
+
 Keep idle controls translucent and reserve solid fills for active states and
 levels. Center the Wi-Fi waves and dot on one axis in both the radio switch
 and network list. Use the number of strong arcs to indicate reception.

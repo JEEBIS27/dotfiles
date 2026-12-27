@@ -13,7 +13,7 @@
 | 目的 | ガイド |
 |---|---|
 | 配色や壁紙を変える | [テーマとプリセット](theme-tooling.md) · [余光とカプセルの表示](afterglow-island.md) |
-| 画面とウィンドウを操作する | [Niri のキー操作](niri-keybindings.md) · [Jeebis Island と Control Center](tide-island.md) |
+| 画面とウィンドウを操作する | [Niri のキー操作](niri-keybindings.md) · [Jeebis Island と Control Center](tide-island.md) · [Motion Gallery](motion-gallery.md) |
 | 作業の進み具合を見る | [通知の操作](tide-notifications.md) · [エージェント連携](agent-activities.md) · [ビルドの状態](codex-build.md) |
 | 通知の連携先を設定する | [ブラウザ](tide-browser.md) · [カレンダー](tide-calendar.md) · [機器](tide-devices.md) · [ファイル操作](tide-files.md) |
 | 自分のスマホで操作を承認する | [Jeebis Remote](phone-approval.md) |

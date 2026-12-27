@@ -78,25 +78,65 @@ PanelWindow {
         return Math.round(value * scale) / scale;
     }
     readonly property real capsuleTop: centerOpen ? centerInset : Math.max(capsuleFrameWidth, snapToOutputPixel(userConfig.islandTopMargin))
-    EdgeHandle {
-        screen: root.screen
-        leftEdge: true
-        opened: islandContainer.notificationCenterLayerVisible
-        onActivated: wasOpen => {
-            if (wasOpen && !centerExit.running) islandContainer.smartRestoreState();
-            else if (wasOpen) islandContainer.showNotificationCenter();
-            else if (!opened) root.toggleNotificationCenterWindow();
+    // Keep the Wayland grab in the small edge window. The live panel moves
+    // in its normal layer, using its measured height even for an empty inbox.
+    property string pulledCenter: ""
+    property real pulledDepth: 0
+    readonly property bool edgeActive: pulledCenter !== "" && pulledCenter === islandContainer.islandState
+    readonly property real fullDepth: mainCapsule.height + centerInset
+    // Battery rows and notification groups can change the final height
+    // while the panel is arriving. Interpolate toward the live endpoint.
+    property real edgeProgress: 0
+    readonly property real edgeBottom: Motion.mix(Math.min(fullDepth, pulledDepth),
+        edgeSettle.commit ? fullDepth : 0, edgeProgress)
+    function finishPull(commit) {
+        if (!edgeActive) return
+        edgeSettle.commit = commit
+        edgeSettle.restart()
+    }
+    NumberAnimation {
+        id: edgeSettle
+        property bool commit: false
+        target: root
+        property: "edgeProgress"
+        to: 1
+        duration: mainCapsule.reduceMotion ? 0 : commit ? Motion.enter : Motion.exit
+        easing.type: commit ? Easing.OutCubic : Easing.InCubic
+        onFinished: {
+            if (!commit && root.edgeActive) islandContainer.restoreRestingCapsule()
+            root.pulledCenter = ""
         }
     }
-    EdgeHandle {
+    component CenterEdge: EdgeHandle {
         screen: root.screen
+        panelWidth: Math.round(root.centerWidth)
+        // Leave the clock and its auto-hide gesture reachable on narrow outputs.
+        triggerWidth: Math.floor(Math.max(0, Math.min(panelWidth + inset,
+            leftEdge ? root.autoHideRevealX : root.width - root.autoHideRevealX - root.autoHideRevealWidth)))
+        inset: root.centerInset
+        tintOpacity: root.panelOpacity(!leftEdge)
+        panelDepth: root.fullDepth
+        available: !root.overviewVisible && !root.shellRootController?.sessionLocked
+        onBeginPull: depth => {
+            edgeSettle.stop()
+            root.edgeProgress = 0
+            root.pulledDepth = depth
+            root.pulledCenter = leftEdge ? "notification_center" : "control_center"
+            if (leftEdge) islandContainer.showNotificationCenter()
+            else root.toggleControlCenterWindow()
+        }
+        onMovePull: depth => {
+            if (root.edgeActive) root.pulledDepth = Math.min(root.fullDepth, depth)
+        }
+        onSettle: commit => root.finishPull(commit)
+    }
+    CenterEdge {
+        leftEdge: true
+        opened: islandContainer.notificationCenterLayerVisible
+    }
+    CenterEdge {
         leftEdge: false
         opened: islandContainer.controlCenterLayerVisible
-        onActivated: wasOpen => {
-            if (wasOpen && !centerExit.running) islandContainer.smartRestoreState();
-            else if (wasOpen) islandContainer.showControlCenter();
-            else if (!opened) root.toggleControlCenterWindow();
-        }
     }
     IdleInhibitor { window: root; enabled: !!root.activityHub && root.activityHub.awake }
     property string overviewPhase: "closed"
@@ -183,13 +223,14 @@ PanelWindow {
     readonly property real materialOpacity: userConfig.islandBackgroundOpacity / 100
     // Without a blur pass, a second coat of the same tint separates small
     // labels from sharp wallpaper detail, preserving the slider's endpoints.
-    readonly property real centerOpacity: {
+    readonly property real centerOpacity: panelOpacity(islandContainer.controlCenterLayerVisible && !controlCenterRef?.powerViewActive)
+    function panelOpacity(controls) {
         const opacity = materialOpacity
         if (!userConfig.islandBlurEnabled)
             return 1 - (1 - opacity) * (1 - opacity)
         if (StyleTokens.panel.hslLightness > 0.5)
             return opacity + (1 - opacity) * opacity * 0.5
-        if (islandContainer.controlCenterLayerVisible && !controlCenterRef?.powerViewActive && opacity < 1)
+        if (controls && opacity < 1)
             return opacity * 0.65
         return opacity
     }
@@ -1135,6 +1176,10 @@ PanelWindow {
 
         property string islandState: "normal"
         onIslandStateChanged: {
+            if (root.pulledCenter !== islandState) {
+                edgeSettle.stop()
+                root.pulledCenter = ""
+            }
             centerExit.stop()
             centerExitProgress = 0
             clickMerge.cancel()
@@ -1348,15 +1393,21 @@ PanelWindow {
             from: 0; to: 1; duration: mainCapsule.reduceMotion ? 0 : Motion.hover
             easing.type: Easing.OutCubic
         }
-        onControlCenterLayerVisibleChanged: {
-            if (controlCenterLayerVisible)
+        function enterCenter() {
+            if (!root.edgeActive) {
                 revealCenterMaterial.restart()
+                return
+            }
+            revealCenterMaterial.stop()
+            centerEntrance = 1
+        }
+        onControlCenterLayerVisibleChanged: {
+            if (controlCenterLayerVisible) enterCenter()
             if (!controlCenterLayerVisible)
                 controlCenterLoader.item?.closeDetail()
         }
         onNotificationCenterLayerVisibleChanged: {
-            if (notificationCenterLayerVisible)
-                revealCenterMaterial.restart()
+            if (notificationCenterLayerVisible) enterCenter()
         }
 
         onFileShelfLayerVisibleChanged: {
@@ -2505,7 +2556,8 @@ PanelWindow {
                 * (1 - root.autoHideProgress)
             readonly property real revealHeightScale: 1 - (1 - Math.min(1, 16 / Math.max(1, height)))
                 * (1 - root.autoHideProgress)
-            y: root.capsuleTop - (root.centerOpen
+            y: root.edgeActive ? root.snapToOutputPixel(root.edgeBottom - height)
+                : root.capsuleTop - (root.centerOpen
                 ? (islandContainer.controlCenterLayerVisible ? 26 : 12) * islandContainer.centerExitProgress : 0)
             x: !parent ? 0 : islandContainer.controlCenterLayerVisible ? Math.max(0, parent.width - width - root.centerInset)
                 : islandContainer.notificationCenterLayerVisible ? root.centerInset
@@ -2518,7 +2570,7 @@ PanelWindow {
             readonly property real contactLift: liquidContact ? Math.min(3, targetHeight * 0.08) * liquid.contact : 0
             property real panelHeight: root.centerOpen ? panelTargetHeight : 0
             Behavior on panelHeight {
-                enabled: root.centerOpen && !mainCapsule.reduceMotion && mainCapsule.panelHeight > 0
+                enabled: root.centerOpen && !root.edgeActive && !mainCapsule.reduceMotion && mainCapsule.panelHeight > 0
                     && !revealCenterMaterial.running && !centerExit.running
                     && !(controlCenterLoader.item?.batteryDrawerMoving)
                 NumberAnimation { duration: Motion.morph; easing.type: Easing.OutCubic }
@@ -2838,7 +2890,7 @@ PanelWindow {
                     + (root.activityLayerOpen ? (activities.detailed ? "detail:" + activities.selected : handoff.main?.id) : "")
                 edgePanel: root.centerOpen ? islandContainer.islandState : ""
                 edgeExit: islandContainer.centerExitProgress
-                animate: !handoff.moving && !mainCapsule.reduceMotion
+                animate: !root.edgeActive && !handoff.moving && !mainCapsule.reduceMotion
                     && root.autoHideProgress > 0.98 && !capsuleMouseArea.sideSwipeInteractive
                     && !islandContainer.sideSwipeSettling
 

@@ -93,6 +93,8 @@ Item {
                 weatherType: bridge.weather?.weatherType || "sunny"
                 glyph: bridge.weather?.iconGlyph || ""
                 animateColor: false
+                foreground: StyleTokens.textPrimary
+                animateSky: false
                 iconColor: Qt.tint(StyleTokens.textPrimary,
                     Qt.alpha(bridge.weather?.iconColor || StyleTokens.textPrimary, bridge.phase))
                 iconFontFamily: bridge.iconFont

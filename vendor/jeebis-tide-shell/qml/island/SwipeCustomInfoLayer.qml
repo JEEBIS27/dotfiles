@@ -212,6 +212,8 @@ Item {
                         anchors.centerIn: parent
                         visible: parent.parent.isWeather
                         weatherType: modelData.weatherType || "sunny"
+                        foreground: StyleTokens.textPrimary
+                        animateSky: false
                         iconColor: modelData.iconColor || StyleTokens.accent
                         glyph: modelData.iconGlyph || "\ue30d"
                         iconFontFamily: root.iconFontFamily
