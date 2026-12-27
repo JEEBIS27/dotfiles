@@ -1,0 +1,47 @@
+/* Loaded only by the isolated Zenity askpass process. */
+window.messagedialog {
+  background: @background@;
+  color: @foreground@;
+  font-size: 14px;
+}
+.heading-bin {
+  background: url("file://@mark@") center top / 38px 38px no-repeat;
+  padding-top: 47px;
+}
+.heading-bin label {
+  font-size: 16px;
+  font-weight: 700;
+}
+.message-area { padding: 22px 0 4px; }
+.message-area .child { margin-top: 2px; }
+.message-area .child label { font-size: 14px; color: mix(@foreground@, @background@, 0.09); }
+entry, passwordentry {
+  background: @lighter_background@;
+  color: @foreground@;
+  min-height: 42px;
+  padding: 0 13px;
+  border-radius: 13px;
+  border: 1px solid alpha(@foreground@, .23);
+  box-shadow: none;
+  outline: none;
+}
+entry:focus-within, passwordentry:focus-within {
+  border-color: @accent@;
+  box-shadow: 0 0 0 1px @accent@;
+}
+.response-area { padding: 5px 36px 24px; }
+.response-area button {
+  border-radius: 24px;
+  background: @lighter_background@;
+  color: @foreground@;
+  font-weight: 600;
+  min-height: 42px;
+  padding: 0 18px;
+  box-shadow: none;
+}
+.response-area button:hover { background: mix(@lighter_background@, @foreground@, 0.10); }
+.response-area button:active { background: mix(@lighter_background@, @foreground@, 0.18); }
+.response-area button:last-child { background: @accent@; color: @background@; }
+.response-area button:last-child:hover { background: mix(@accent@, @foreground@, 0.15); }
+.response-area button:last-child:active { background: mix(@accent@, @background@, 0.12); }
+.response-area button:focus-visible { outline: 2px solid @foreground@; outline-offset: 3px; }

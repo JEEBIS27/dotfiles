@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+common=$(git rev-parse --path-format=absolute --git-common-dir)
+exec "$common/jeebis-publication-guard/bin/jeebis-pre-push"

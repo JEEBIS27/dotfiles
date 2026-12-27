@@ -1,0 +1,50 @@
+[
+  {
+    "name": "tokyonight",
+    "palette": "tokyonight",
+    "wallpaper": "tokyonight.jpg",
+    "lockWallpaper": "tokyonight.jpg"
+  },
+  {
+    "name": "kanagawa",
+    "palette": "kanagawa",
+    "wallpaper": "kanagawa.jpg",
+    "lockWallpaper": "kanagawa.jpg"
+  },
+  {
+    "name": "catppuccin",
+    "palette": "catppuccin",
+    "wallpaper": "catppuccin.png",
+    "lockWallpaper": "catppuccin.png"
+  },
+  {
+    "name": "afterglow",
+    "palette": "afterglow",
+    "wallpaper": "afterglow.png",
+    "lockWallpaper": "afterglow.png"
+  },
+  {
+    "name": "amane",
+    "palette": "amane",
+    "wallpaper": "amane.png",
+    "lockWallpaper": "amane.png"
+  },
+  {
+    "name": "hakuji",
+    "palette": "hakuji",
+    "wallpaper": "hakuji.png",
+    "lockWallpaper": "hakuji.png"
+  },
+  {
+    "name": "ember",
+    "palette": "ember",
+    "wallpaper": "ember.png",
+    "lockWallpaper": "ember.png"
+  },
+  {
+    "name": "shinsui",
+    "palette": "shinsui",
+    "wallpaper": "shinsui.png",
+    "lockWallpaper": "shinsui.png"
+  }
+]

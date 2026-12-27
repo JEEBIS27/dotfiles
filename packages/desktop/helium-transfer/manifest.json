@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Jeebis Island • Helium",
+  "description": "ダウンロードを Island に表示。ツールバーのボタンで、開いているページのアップロード表示を切り替えます。",
+  "version": "1.0.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvAvNU5qlkrJc9fiwCszEylKkdZmv+z+fBaWeFR9dgzH7vgwm+usZLXqF2QfXHwSi+5UkW1cDpyDSpu3LNgH9sC8QKsxRV+7LRE5k58K0GOd3jhSUgJKoqesiDOXwZZ5X8jg09gMpjqXvuMGrlSB0Eip5xeKflkvbbTx0RIK9lio7ZeieX0c2C5VL6ypwaTyDpLfodrzD/uwna/PK2q1j0UiG0FiEtXSFaMLeL6TBlhMtConF6+HGvY7vR3eRacONe/SqaMxf6pVuFc1UxuQ1mqb74RUDCoUJULjSQqjp764k+UjF+qAAv3kCBaqwBcGlTR/wqnW1+uktl6grvdMuYwIDAQAB",
+  "permissions": ["downloads", "nativeMessaging", "activeTab", "scripting"],
+  "incognito": "not_allowed",
+  "action": {"default_title": "このページのアップロード通知を切り替える"},
+  "background": {"service_worker": "worker.js"}
+}
